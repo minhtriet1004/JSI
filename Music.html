@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music</title>
+    <link rel="stylesheet" href="Music.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+</head>
+<body>
+<div class="navbar-main">
+    <h1  style="text-align: center; border-bottom: 5px solid #1F7D53; font-size: 75px; margin: 0; color: #1F7D53;">MY MUSIC</h1>
+    <div class="navbar-part">
+        <div></div>
+        <div class="navbar-part">
+            <a href="index.html" class="navbar"><b>Home</b></a>
+            <a href="Music.html" class="navbar"><b>Music</b></a>
+            <a href="Favorite.html" class="navbar"><b>Favorite</b></a>
+            <a href="genres.html" class="navbar"><b>Genres</b></a>
+            <a href="login.html" class="navbar"><b>Exit</b></a>  
+        </div>
+    </div>
+</div>
+<div class="playlist-container row" id="playlistContainer">
+</div>
+    </div>
+    <br>
+    <div><h1 class="color-text">Chúng tôi sẽ luôn cố gắng cập nhật các bài hát mới nhất</h1></div>
+</body>
+<script>
+    const clientId = "9bbeb6150bfe477db14846aeeb976bbf";
+    const clientSecret = "941073357cac4ba5b4ba55b3670fc7d9";
+
+    const tokenUrl = 'https://accounts.spotify.com/api/token';
+    const encodedCredentials = btoa(`${clientId}:${clientSecret}`);
+    const body = 'grant_type=client_credentials';
+
+    fetch(tokenUrl, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+            'Authorization': `Basic ${encodedCredentials}`
+        },
+        body: body
+    })
+        .then(response => response.json())
+        .then(data => {
+            if (data.access_token) {
+                fetchPlaylistDetails(data.access_token);
+            } else {
+                alert('Failed to get access token');
+            }
+        })
+        .catch(error => console.error('Error fetching access token:', error));
+
+
+    function fetchPlaylistDetails(token) {
+        const playlistId = '1ytt93RvRRqAoLPfu3XF8F'; // Example playlist ID //3jQYYDZ7XrDNmWyKwfJrP4
+
+        fetch(`https://api.spotify.com/v1/playlists/${playlistId}`, {
+            headers: {
+                'Authorization': `Bearer ${token}`
+            }
+        })
+            .then(response => response.json())
+            .then(data => {
+                const playlistContainer = document.getElementById('playlistContainer');
+                playlistContainer.innerHTML = ''; // Clear previous content
+
+                data.tracks.items.forEach(item => {
+                    const track = item.track;
+                    const isFavorited = localStorage.getItem(track.id) === 'true';
+                    const favoriteIcon = isFavorited ? '❤️' : '🤍';
+                    const trackCardHTML = `
+                        <div class="track-card">
+                            <img src="${track.album.images[0].url}" alt="${track.name}">
+                            <div class="details">
+                                <h2>${track.name}</h2>
+                                <p>${track.artists.map(artist => artist.name).join(', ')}</p>
+                                <button class="favorite-button ${isFavorited ? 'favorited' : ''}" data-track-id="${track.id}">${favoriteIcon}</button>
+                            </div>
+                            <iframe src="https://open.spotify.com/embed/track/${track.id}" allow="encrypted-media"></iframe>
+                        </div>
+                    `;
+                    playlistContainer.innerHTML += trackCardHTML;
+                });
+                const favoriteButtons = document.querySelectorAll('.favorite-button');
+                favoriteButtons.forEach(button => {
+                    button.addEventListener('click', function () {
+                        const trackId = button.getAttribute('data-track-id');
+                        const isFavorited = button.classList.contains('favorited');
+                        const trackName = button.parentElement.querySelector('h2').textContent;
+                        const imageName = button.parentElement.parentElement.querySelector('img').src;
+                        const artist = button.parentElement.parentElement.querySelector("p").textContent;
+                        // 
+                        if (isFavorited) {
+                            localStorage.removeItem(trackId);
+                        } else {
+                            localStorage.setItem(trackId, JSON.stringify({ trackName, imageName , artist}));
+                        }
+
+                        button.classList.toggle('favorited');
+                        button.textContent = isFavorited ? '🤍' : '❤️';
+                    });
+                });
+            })
+            .catch(error => console.error('Error fetching playlist details:', error));
+    }
+    </script>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="vn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎵🎵Main🎵🎵</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+</head>
+
+<body>
+    <!-- làm theo mẫu -->
+    <!-- <div> -->
+    <!-- <span>Bài hát</span> -->
+    <!-- <span>Được sáng tác bởi</span> -->
+    <!-- </div> -->
+    <div class="navbar-main">
+        <h1
+            style="text-align: center; border-bottom: 5px solid #1F7D53; font-size: 75px; margin: 0; color: #1F7D53;">
+            MY MUSIC</h1>
+        <div class="navbar-part">       
+            <a href="index.html" class="navbar"><b>Home</b></a>
+            <a href="Music.html" class="navbar"><b>Music</b></a>
+            <a href="Favorite.html" class="navbar"><b>Favorite</b></a>
+            <a href="genres.html" class="navbar"><b>Genres</b></a>
+            <a href="login.html" class="navbar"><b>Exit</b></a>  
+        </div>
+
+
+        <!-- khu vực này chia ra -->
+    <div class="Article-Text">
+       <h1>🎶🎶Chào mừng đến với MY MUSIC</h1>
+       <h2 style="text-decoration: underline; margin-left: 25px;">Top 10 Bài hát được yêu thích nhất</h2>
+    </div> 
+    <!-- Nhạc Yêu thích -->
+    <div class="Tet-song">
+        <div class="playlist-container row" id="playlistContainer">
+            <!-- <div class="track-card">
+                <img src="https://avatar-ex-swe.nixcdn.com/song/2024/02/28/e/3/6/9/1709132786763_640.jpg"
+                    alt="${track.name}">
+                <div class="details">
+                    <h2>Pho real</h2>
+                    <p>Low G, Anh Phan, bbno$</p>
+                    <button class="favorite-button">❤</button>
+                </div>
+                <iframe src="https://open.spotify.com/embed/track/0OIed6UFpfT2nW4BffD7Js"
+                    allow="encrypted-media"></iframe>
+            </div> -->
+        </div>
+        <!-- TÂM ĐIỂM CHÚ Ý -->
+        <div>
+            <h2 class="Article-Text" style="padding: 20px; margin: 0; text-decoration: underline; font-size: 36px; font-weight: bolder; ">Đây là top 3 bài hát được đánh giá hay nhất năm 2024</h2>
+            <div class="scoreboard-row">
+                <div class="track-card">
+                    <img src="https://avatar-ex-swe.nixcdn.com/song/2024/02/28/e/3/6/9/1709132786763_640.jpg"
+                        alt="${track.name}">
+                    <div class="details">
+                        <h2>Pho real</h2>
+                        <p>Low G, Anh Phan, bbno$</p>
+                        <button class="favorite-button">❤</button>
+                    </div>
+                    <iframe src="https://open.spotify.com/embed/track/0OIed6UFpfT2nW4BffD7Js"
+                        allow="encrypted-media"></iframe>
+                </div>
+                <div class="track-card">
+                    <img src="https://i.scdn.co/image/ab67616d00001e0206a4d1fd269dc47911d37eb3"
+                        alt="${track.name}">
+                    <div class="details">
+                        <h2>Âm thầm bên em</h2>
+                        <p>Sơn tùng MTP</p>
+                        <button class="favorite-button">❤</button>
+                    </div>
+                    <iframe src="https://open.spotify.com/embed/track/2wZAvkgiOE5tyrnqhB69KA"
+                        allow="encrypted-media"></iframe>
+                </div>
+                <div class="track-card">
+                    <img src="https://i.scdn.co/image/ab67616d0000b273a06a6b51d0dc296d48505ee6"
+                        alt="${track.name}">
+                    <div class="details">
+                        <h2>Đầu Đường Xó Chợ</h2>
+                        <p>Obito,Shiki,Lăng LD</p>
+                        <button class="favorite-button">❤</button>
+                    </div>
+                    <iframe src="https://open.spotify.com/embed/track/2G5ujw3rrWcAXQqT8PVnrz"
+                        allow="encrypted-media"></iframe>
+                </div>
+            </div>
+        </div>
+        <div class="Article-Text">
+            <h2>Nếu bạn muốn thưởng thức thêm các bài hát khác có trên website hãy nhấn vào đây để chuyển sang trang Music:<br>
+                <div><a href="Music.html"
+                    style="text-decoration: none;">Xem thêm<span
+                        class="material-symbols-outlined">chevron_right</span></a></h2></div>
+        </div>
+        <!-- TEXT -->
+
+        
+</body>
+<script src="spotify.js"></script>
+<script>
+    const clientId = "9bbeb6150bfe477db14846aeeb976bbf";
+    const clientSecret = "941073357cac4ba5b4ba55b3670fc7d9";
+
+    const tokenUrl = 'https://accounts.spotify.com/api/token';
+    const encodedCredentials = btoa(`${clientId}:${clientSecret}`);
+    const body = 'grant_type=client_credentials';
+
+    fetch(tokenUrl, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+            'Authorization': `Basic ${encodedCredentials}`
+        },
+        body: body
+    })
+        .then(response => response.json())
+        .then(data => {
+            if (data.access_token) {
+                fetchPlaylistDetails(data.access_token);
+            } else {
+                alert('Failed to get access token');
+            }
+        })
+        .catch(error => console.error('Error fetching access token:', error));
+
+
+    function fetchPlaylistDetails(token) {
+        const playlistId = '3lJrvMADGS1Vu2kJgAwSjo'; // Example playlist ID //3jQYYDZ7XrDNmWyKwfJrP4
+
+        fetch(`https://api.spotify.com/v1/playlists/${playlistId}`, {
+            headers: {
+                'Authorization': `Bearer ${token}`
+            }
+        })
+            .then(response => response.json())
+            .then(data => {
+                const playlistContainer = document.getElementById('playlistContainer');
+                playlistContainer.innerHTML = ''; // Clear previous content
+
+                data.tracks.items.forEach(item => {
+                    const track = item.track;
+                    const isFavorited = localStorage.getItem(track.id) === 'true';
+                    const favoriteIcon = isFavorited ? '❤️' : '🤍';
+                    const trackCardHTML = `
+                        <div class="track-card">
+                            <img src="${track.album.images[0].url}" alt="${track.name}">
+                            <div class="details">
+                                <h2>${track.name}</h2>
+                                <p>${track.artists.map(artist => artist.name).join(', ')}</p>
+                                <button class="favorite-button ${isFavorited ? 'favorited' : ''}" data-track-id="${track.id}">${favoriteIcon}</button>
+                            </div>
+                            <iframe src="https://open.spotify.com/embed/track/${track.id}" allow="encrypted-media"></iframe>
+                        </div>
+                    `;
+                    playlistContainer.innerHTML += trackCardHTML;
+                });
+                const favoriteButtons = document.querySelectorAll('.favorite-button');
+                favoriteButtons.forEach(button => {
+                    button.addEventListener('click', function () {
+                        const trackId = button.getAttribute('data-track-id');
+                        const isFavorited = button.classList.contains('favorited');
+                        const trackName = button.parentElement.querySelector('h2').textContent;
+                        const imageName = button.parentElement.parentElement.querySelector('img').src;
+                        const artist = button.parentElement.parentElement.querySelector("p").textContent;
+                        // 
+                        if (isFavorited) {
+                            localStorage.removeItem(trackId);
+                        } else {
+                            localStorage.setItem(trackId, JSON.stringify({ trackName, imageName , artist}));
+                        }
+
+                        button.classList.toggle('favorited');
+                        button.textContent = isFavorited ? '🤍' : '❤️';
+                    });
+                if (response.status === 429) {
+                    const retryAfter = response.headers.get("Retry-After");
+                    console.warn(`Rate limited. Retry after ${retryAfter} seconds`);
+                // Có thể setTimeout để thử lại sau một thời gian
+                setTimeout(() => {
+                    fetchPlaylistDetails(token);
+                }, retryAfter * 1000);
+            }
+                });
+            })
+            .catch(error => console.error('Error fetching playlist details:', error));
+    }
+//    New page (SLIDESHOW)
+    let slideIndex = 1;
+showSlides(slideIndex);
+
+function plusSlides(n) {
+  showSlides(slideIndex += n);
+}
+
+function currentSlide(n) {
+  showSlides(slideIndex = n);
+}
+
+function showSlides(n) {
+  let i;
+  let slides = document.getElementsByClassName("mySlides");
+  let dots = document.getElementsByClassName("dot");
+  if (n > slides.length) {slideIndex = 1}    
+  if (n < 1) {slideIndex = slides.length}
+  for (i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";  
+  }
+  for (i = 0; i < dots.length; i++) {
+    dots[i].className = dots[i].className.replace(" active", "");
+  }
+  slides[slideIndex-1].style.display = "block";  
+  dots[slideIndex-1].className += " active";
+}
+
+// let slideIndex = 0;
+// showSlides();
+
+// function showSlides() {
+//   let i;
+//   let slides = document.getElementsByClassName("mySlides");
+//   for (i = 0; i < slides.length; i++) {
+//     slides[i].style.display = "none";
+//   }
+//   slideIndex++;
+//   if (slideIndex > slides.length) {slideIndex = 1}
+//   slides[slideIndex-1].style.display = "block";
+//   setTimeout(showSlides, 10000); // Change image every 2 seconds
+// }
+</script>
+
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎵🎵Favorite🎵🎵</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #cdcdcd;
+            color: white;
+            /* padding: 20px; */
+            margin: auto;
+        }
+
+        .navbar-main {
+       background-color: #cdcdcd;
+       border-bottom: 5px solid #1F7D53;
+       padding: 2px;
+
+}
+
+.navbar-part {
+       display: flex;
+       justify-content: center;
+}
+
+.navbar {
+       display: flex;
+       /* margin-top:0; */
+       flex-direction: row;
+       text-decoration: none;
+       font-size: 18px;
+       padding: 12px;
+       color: white;
+       font-style: oblique;
+       font-weight: 1000;
+}
+
+.navbar:hover {
+       background-color: #88AB8E;
+       color: #1F7D53;
+       box-shadow: 2px 1px 1px 2px #88AB8E;
+}
+
+        /* Music card */
+
+        .track-card {
+            background-color: #1db954;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            margin: 10px;
+            width: 300px;
+            text-align: center;
+            position: relative;
+        }
+
+        .track-card img {
+            width: 100%;
+            border-bottom: 2px solid #1db954;
+        }
+
+        .track-card .details {
+            padding: 10px;
+            position: relative;
+        }
+
+        .track-card .details h2 {
+            margin: 10px 0;
+            font-size: 18px;
+        }
+
+        .track-card .details p {
+            margin: 5px 0;
+            font-size: 14px;
+            color: #b3b3b3;
+        }
+
+        .track-card iframe {
+            width: 100%;
+            height: 80px;
+            border: none;
+        }
+
+        .card-row > #favoriteTracksContainer{
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .color-text {
+            animation: ani 6s linear infinite;
+            animation-name: hello;
+            animation-delay: 2s;
+    
+        }
+        @keyframes hello {
+            25% {
+                margin-left: 300px;
+                color: red;
+            }
+            50% {
+                margin-left: 575px;
+                color: rgb(14, 252, 240);
+            }
+            75% {
+                margin-left: 300px;
+                color: green;
+            }
+            100% {
+                margin-left: 0px;
+                color: rgb(216, 44, 72);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="navbar-main" style="border-bottom: 5px solid #1F7D53;">
+        <h1
+            style="text-align: center; border-bottom: 5px solid #1F7D53; font-size: 75px; margin: 0; color: #1F7D53;">
+            MY MUSIC</h1>
+        <div class="navbar-part">
+            <a href="index.html" class="navbar"><b>Home</b></a>
+            <a href="Music.html" class="navbar"><b>Music</b></a>
+            <a href="Favorite.html" class="navbar"><b>Favorite</b></a>
+            <a href="genres.html" class="navbar"><b>Genres</b></a>
+            <a href="login.html" class="navbar"><b>Exit</b></a>  
+        </div>
+    </div>
+    <div class="card-row">
+        <div id="favoriteTracksContainer"></div>
+    </div>
+    <div><h1 class="color-text">Những bài hát được bạn yêu thích sẽ xuất hiện tại đây</h1></div>
+</body>
+<script>
+    
+    
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const favoriteTracksContainer = document.getElementById('favoriteTracksContainer');
+        favoriteTracksContainer.innerHTML = ''; // Clear previous content
+
+        // Loop through localStorage to retrieve favorite tracks
+        for (let i = 0; i < localStorage.length; i++) {
+            const trackId = localStorage.key(i);
+            const favoriteInfo = JSON.parse(localStorage.getItem(trackId));
+            // const isFavorited = localStorage.getItem(trackId) === 'true';
+
+            if (favoriteInfo) {
+            const { trackName, imageName, artist} = favoriteInfo;
+
+            // Create a card for each favorite track
+            const trackCardHTML = `
+                <div class="track-card">
+                    <img src="${imageName}" alt="Track Image">
+                    <div class="details">
+                        <h2>${trackName}</h2>
+                        <p>${artist}</p>
+                        <iframe src="https://open.spotify.com/embed/track/${trackId}" allow="encrypted-media"></iframe>
+                    </div>
+                </div>
+            `;
+            favoriteTracksContainer.innerHTML += trackCardHTML;
+        }
+        }
+    });
+</script>
+
+</html>
